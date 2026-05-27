@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>心靈綠洲：物理感恩玻璃罐</title>
+    <style>
+        :root {
+            --text-dark: #3a352d;
+            --text-muted: #8a8d91;
+            --mint: #8fa89b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 20px; min-height: 100vh;
+            /* 🪐 溫暖日光液態漸變背景 */
+            background: linear-gradient(135deg, #e6dfd3, #e8d7c7, #d7e0e8, #d8e3da);
+            background-size: 400% 400%;
+            animation: breatheGradient 20s ease infinite;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @webkit-keyframes breatheGradient {
+            0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+        }
+        @keyframes breatheGradient {
+            0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+        }
+
+        /* 🔮 磨砂玻璃主卡片 */
+        .main-card {
+            max-width: 460px; width: 100%;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 36px;
+            padding: 35px 25px; box-shadow: 0 30px 60px rgba(0,0,0,0.03);
+            text-align: center; position: relative;
+        }
+
+        .card-title { font-size: 1.25rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 6px; }
+        .card-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; }
+
+        /* 🫙 物理畫布舞台 */
+        .jar-stage {
+            width: 100%; height: 280px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; position: relative;
+        }
+
+        /* 畫布玻璃容器包裹外殼 */
+        .jar-canvas-wrap {
+            width: 190px; height: 250px; position: relative; cursor: pointer;
+            transition: transform 0.1s ease; transform-origin: bottom center;
+        }
+        
+        /* 玻璃罐經典 3D 瓶蓋與瓶口光澤裝飾 */
+        .jar-canvas-wrap::before {
+            content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 12px; background: rgba(255,255,255,0.75);
+            border-radius: 6px; border: 1px solid rgba(255,255,255,0.4); z-index: 5;
+        }
+
+        /* 搖晃時整個外框與裡面的 Canvas 一起劇烈擺動 */
+        .jar-canvas-wrap.shake-anim {
+            animation: jarWobble 0.6s ease-in-out;
+        }
+
+        @keyframes jarWobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15%, 45%, 75% { transform: rotate(-10deg) scale(1.03); }
+            30%, 60%, 90% { transform: rotate(10deg) scale(1.03); }
+        }
+
+        /* 物理粒子 Canvas 本體 */
+        #jarCanvas {
+            width: 100%; height: 100%; background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.55); border-radius: 35px 35px 55px 55px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04), inset 0 0 20px rgba(255,255,255,0.3);
+            display: block;
+        }
+
+        /* 🔮 彈出的時光回顧氣泡 */
+        .lucky-bubble {
+            position: absolute; top: -25px; width: 95%; background: #3a352d;
+            color: #ffffff; font-size: 0.85rem; padding: 14px 18px; border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18); line-height: 1.6; font-style: italic;
+            opacity: 0; transform: translateY(10px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none; z-index: 20; text-align: left;
+        }
+        .lucky-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+        .lucky-bubble::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            border-width: 8px 8px 0; border-style: solid; border-color: #3a352d transparent;
+        }
+
+        /* 輸入介面 */
+        .input-group { width: 100%; display: flex; gap: 10px; margin-bottom: 20px; }
+        
+        input[type="text"] {
+            flex-grow: 1; background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(143, 168, 155, 0.25); border-radius: 18px;
+            padding: 12px 18px; font-size: 0.9rem; color: var(--text-dark);
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus { outline: none; border-color: var(--mint); background: rgba(255, 255, 255, 0.85); }
+
+        .action-btn {
+            background: #3a352d; color: white; border: none; padding: 12px 28px;
+            font-size: 0.88rem; border-radius: 50px; cursor: pointer; letter-spacing: 1px;
+        }
+
+        /* 📜 簡潔扁平化歷史清單 */
+        .history-box { margin-top: 30px; border-top: 1px dashed rgba(58, 53, 45, 0.15); padding-top: 25px; text-align: left; }
+        .history-head { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 15px; }
+        .history-list { max-height: 180px; overflow-y: auto; }
+        
+        .archive-row {
+            background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px; margin-bottom: 6px; padding: 11px 14px;
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;
+        }
+        .archive-date { font-size: 0.75rem; font-weight: bold; margin-right: 12px; flex-shrink: 0; }
+        .archive-snippet { color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; }
+        
+        /* 🧹 清除 */
+        .clear-all-container { text-align: center; margin-top: 20px; }
+        .clear-btn {
+            background: transparent; border: none; color: #a1a1a1; font-size: 0.75rem;
+            cursor: pointer; padding: 5px 15px; border-radius: 20px; transition: all 0.3s;
+        }
+        .clear-btn:hover { color: #cf6a6a; background: rgba(207, 106, 106, 0.08); }
+
+        .history-list::-webkit-scrollbar { width: 4px; }
+        .history-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.06); border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="card-title">每日感恩玻璃罐</div>
+    <div class="card-subtitle">寫下今天讓你微笑的小幸運。存入後，可以隨時點擊玻璃罐，看著記憶在碰撞中亂跳。</div>
+
+    <div class="jar-stage">
+        <div class="lucky-bubble" id="luckyBubble"></div>
+        
+        <div class="jar-canvas-wrap" id="jarWrapper" onclick="shakeAndScrambleJar()">
+            <canvas id="jarCanvas"></canvas>
+        </div>
+    </div>
+
+    <div class="write-zone">
+        <div class="input-group">
+            <input type="text" id="luckyInput" placeholder="今天發生了什麼珍貴的小事...？">
+            <button class="action-btn" onclick="dropGratitudeBall()">存入</button>
+        </div>
+    </div>
+
+    <div class="history-box" id="historyBox" style="display: none;">
+        <div class="history-head">✨ 存入罐子裡的時光軌跡</div>
+        <div class="history-list" id="historyList"></div>
+        
+        <div class="clear-all-container">
+            <button class="clear-btn" onclick="clearJarHistory()">— 倒空玻璃罐，重新開始累積 —</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ballColors = ['#ffeaa7', '#fab1a0', '#ff7675', '#fdcb6e', '#55efc4', '#81ecec', '#74b9ff', '#a29bfe'];
+    let jarHistory = JSON.parse(localStorage.getItem('gratitude_jar_physics_v1')) || [];
+
+    // ==========================================
+    // 🧠 高階 2D 物理彈性碰撞引擎
+    // ==========================================
+    const canvas = document.getElementById('jarCanvas');
+    const ctx = canvas.getContext('2d');
+    let balls = [];
+    
+    // 設置 Canvas 的實際解析度（開啟雙倍抗鋸齒）
+    const jarWidth = 190;
+    const jarHeight = 250;
+    canvas.width = jarWidth * 2;
+    canvas.height = jarHeight * 2;
+    ctx.scale(2, 2);
+
+    const gravity = 0.25;      // 溫和的重力墜落速度
+    const friction = 0.98;     // 空氣阻力
+    const restitution = 0.65;  // 晶球的彈性係數（越高跳得越劇烈）
+    const ballRadius = 9;      // 晶球尺寸
+
+    class PhysicsBall {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.radius = ballRadius + Math.random() * 2; // 微小隨機形變，看起來更堆疊自然
+            this.vx = (Math.random() - 0.5) * 2;         // 初始左右飄移速度
+            this.vy = 0;
+            this.color = color;
+        }
+        update() {
+            this.vy += gravity;    // 應用重力
+            this.vx *= friction;   // 應用阻力
+            this.vy *= friction;
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // 🫙 罐子邊界碰撞偵測 (圓弧形底座限制)
+            // 兩側牆壁
+            if (this.x < this.radius + 6) {
+                this.x = this.radius + 6;
+                this.vx = -this.vx * restitution;
+            }
+            if (this.x > jarWidth - this.radius - 6) {
+                this.x = jarWidth - this.radius - 6;
+                this.vx = -this.vx * restitution;
+            }
+            // 底部牆壁
+            if (this.y > jarHeight - this.radius - 12) {
+                this.y = jarHeight - this.radius - 12;
+                this.vy = -this.vy * restitution;
+                // 增加底部摩擦，停止多餘抖動
+                this.vx *= 0.8;
+            }
+        }
+        draw() {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            // 繪製高質感螢光立體暈染
+            let gradient = ctx.createRadialGradient(this.x - this.radius*0.3, this.y - this.radius*0.3, this.radius*0.1, this.x, this.y, this.radius);
+            gradient.addColorStop(0, '#ffffff');
+            gradient.addColorStop(0.4, this.color);
+            gradient.addColorStop(1, this.color);
+            ctx.fillStyle = gradient;
+            
+            // 螢光發光效果
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    // 處理球與球之間的「真實彈性物理碰撞」
+    function handleBallCollisions() {
+        for (let i = 0; i < balls.length; i++) {
+            for (let j = i + 1; j < balls.length; j++) {
+                let b1 = balls[i];
+                let b2 = balls[j];
+                
+                let dx = b2.x - b1.x;
+                let dy = b2.y - b1.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                let minDist = b1.radius + b2.radius;
+
+                if (distance < minDist) {
+                    // 發生重疊，進行位置修正（防止互相卡死）
+                    let overlap = minDist - distance;
+                    let nx = dx / distance;
+                    let ny = dy / distance;
+
+                    b1.x -= nx * overlap * 0.5;
+                    b1.y -= ny * overlap * 0.5;
+                    b2.x += nx * overlap * 0.5;
+                    b2.y += ny * overlap * 0.5;
+
+                    // 計算相對速度與彈性彈開
+                    let kx = b1.vx - b2.vx;
+                    let ky = b1.vy - b2.vy;
+                    let p = 2 * (nx * kx + ny * ky) / 2;
+
+                    b1.vx -= p * nx * restitution;
+                    b1.vy -= p * ny * restitution;
+                    b2.vx += p * nx * restitution;
+                    b2.vy += p * ny * restitution;
+                }
+            }
+        }
+    }
+
+    // 引擎不斷繪製的主迴圈
+    function physicsLoop() {
+        ctx.clearRect(0, 0, jarWidth, jarHeight);
+        
+        handleBallCollisions();
+
+        balls.forEach(ball => {
+            ball.update();
+            ball.draw();
+        });
+
+        requestAnimationFrame(physicsLoop);
+    }
+    // 立即啟動物理模擬
+    physicsLoop();
+
+    // ==========================================
+    // 💾 本地資料庫與互動邏輯
+    // ==========================================
+    window.onload = function() {
+        // 初始化時，根據記憶量，在底部隨機散落堆疊出對應數量的球
+        jarHistory.forEach(item => {
+            let spawnX = Math.random() * (jarWidth - 40) + 20;
+            let spawnY = Math.random() * 40 + (jarHeight - 50); // 隨機散落在底部附近
+            balls.push(new PhysicsBall(spawnX, spawnY, item.color));
+        });
+        refreshHistoryList();
+    };
+
+    function dropGratitudeBall() {
+        const input = document.getElementById('luckyInput');
+        const text = input.value.trim();
+
+        if (!text) {
+            alert("請先寫下一件今天讓你微笑的小事吧。🌿");
+            return;
+        }
+
+        const chosenColor = ballColors[Math.floor(Math.random() * ballColors.length)];
+        const now = new Date();
+        const timeLabel = now.toLocaleDateString('zh-TW', { month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+
+        jarHistory.push({
+            dateLabel: timeLabel,
+            text: text,
+            color: chosenColor
+        });
+        localStorage.setItem('gratitude_jar_physics_v1', JSON.stringify(jarHistory));
+
+        // 🟢 從罐子正上方中央（瓶口）隨機掉落
+        let dropX = jarWidth / 2 + (Math.random() - 0.5) * 20;
+        balls.push(new PhysicsBall(dropX, 15, chosenColor));
+
+        input.value = "";
+        refreshHistoryList();
+    }
+
+    // 🫙 搖晃玻璃罐 ➔ 賦予晶球衝量，使其亂跳彈開！
+    let bubbleTimeout = null;
+    function shakeAndScrambleJar() {
+        if (jarHistory.length === 0) {
+            alert("罐子現在空空的呢。先存入第一顆微光晶球吧！✨");
+            return;
+        }
+
+        const wrapper = document.getElementById('jarWrapper');
+        const bubble = document.getElementById('luckyBubble');
+
+        // 1. 觸發外框劇烈晃動
+        wrapper.classList.remove('shake-anim');
+        void wrapper.offsetWidth; 
+        wrapper.classList.add('shake-anim');
+
+        // 2. 核心：給罐子裡所有的晶球施加一個隨機方向的強大爆炸力，使其亂七八糟四處亂跳！
+        balls.forEach(ball => {
+            ball.vx += (Math.random() - 0.5) * 11; // 隨機左右大範圍衝量
+            ball.vy -= (Math.random() * 7 + 6);    // 向上隨機噴發爆發力
+        });
+
+        // 3. 抽出一筆回顧
+        const randomRecord = jarHistory[Math.floor(Math.random() * jarHistory.length)];
+
+        clearTimeout(bubbleTimeout);
+        bubble.innerHTML = `<strong>時光回顧 (${randomRecord.dateLabel})：</strong><br>${cleanText(randomRecord.text)}`;
+        bubble.classList.add('show');
+
+        bubbleTimeout = setTimeout(() => {
+            bubble.classList.remove('show');
+        }, 4500);
+    }
+
+    function refreshHistoryList() {
+        const listContainer = document.getElementById('historyList');
+        const section = document.getElementById('historyBox');
+
+        if (jarHistory.length > 0) {
+            section.style.display = 'block';
+            listContainer.innerHTML = [...jarHistory].reverse().map(item => {
+                return `
+                    <div class="archive-row">
+                        <span class="archive-date" style="color: ${item.color}; text-shadow: 0 0 5px ${item.color}80;">● ${item.dateLabel}</span>
+                        <span class="archive-snippet">${cleanText(item.text)}</span>
+                    </div>
+                `;
+            }).join('');
+        } else {
+            section.style.display = 'none';
+        }
+    }
+
+    function clearJarHistory() {
+        if (confirm("確定要倒空這座玻璃罐嗎？清除後，累積的發光晶球將會全部釋放消失。✨")) {
+            jarHistory = [];
+            balls = []; // 物理粒子清空
+            localStorage.removeItem('gratitude_jar_physics_v1');
+            refreshHistoryList();
+            document.getElementById('luckyBubble').classList.remove('show');
+            alert("罐子已洗滌乾淨。🌿");
+        }
+    }
+
+    function cleanText(str) {
+        return String(str).replace(/[&<>"'`=\/]/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/': '&#x2F;', '=': '&#x3D;' }[s]));
+    }
+</script>
+
+</body>
+</html>
